@@ -1,27 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  12                                    |
+|   \\  /    A nd           | Web:      https://openfoam.org                  |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
 FoamFile
 {
-    version         2;
-    format          ascii;
-    class           dictionary;
-    location        "system";
-    object          controlDict;
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
 }
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     snappyHexMesh;
+application     pimpleFoam;
 
-startFrom       latestTime; // startTime;
+startFrom       startTime;
 
 startTime       0;
 
 stopAt          endTime;
 
-endTime         1;
+endTime         10;
 
-deltaT          1;
+deltaT          0.01;
 
 writeControl    timeStep;
 
-writeInterval   1;
+writeInterval   0.1;
 
 purgeWrite      0;
 
@@ -37,10 +45,10 @@ timePrecision   6;
 
 runTimeModifiable yes;
 
-functions
-{
-    // Write cell center coordinates and cell volume as fields by running
-    // postProcess -time '1:'
-    #includeFunc writeCellCentres
-    #includeFunc writeCellVolumes
-}
+adjustTimeStep  no;
+
+maxCo           0.3;
+
+maxDeltaT       1;
+
+// ************************************************************************* //

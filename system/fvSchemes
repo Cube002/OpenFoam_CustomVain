@@ -1,3 +1,10 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  12                                    |
+|   \\  /    A nd           | Web:      https://openfoam.org                  |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
 FoamFile
 {
     version     2.0;
@@ -6,12 +13,11 @@ FoamFile
     location    "system";
     object      fvSchemes;
 }
-
-// The following schemes are for OpenFOAM.com displacement motion solver
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 ddtSchemes
 {
-    default         none;
+    default         Euler;
 }
 
 gradSchemes
@@ -22,20 +28,39 @@ gradSchemes
 divSchemes
 {
     default         none;
+    div(phi,U)      Gauss limitedLinearV 1;
+    div(phid,p)     Gauss limitedLinear 1;
+    div(phi,K)      Gauss linear;
+    div(phi,h)      Gauss limitedLinear 1;
+    div(phi,k)      Gauss limitedLinear 1;
+    div(phi,epsilon) Gauss limitedLinear 1;
+    div(phi,R)      Gauss limitedLinear 1;
+    div(phi,omega)  Gauss limitedLinear 1;
+    div((rho*R))    Gauss linear;
+    div(R)          Gauss linear;
+    div(U)          Gauss linear;
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
 }
 
 laplacianSchemes
 {
-    default         Gauss linear limited corrected 0.33;
-    laplacian(diffusivity,cellDisplacement) Gauss linear corrected;
+    default         Gauss linear orthogonal;
 }
 
 interpolationSchemes
 {
-    default    linear;
+    default         linear;
 }
 
 snGradSchemes
 {
-    default         limited corrected 0.33;
+    default         orthogonal;
 }
+
+wallDist
+{
+    method meshWave;
+}
+
+
+// ************************************************************************* //
