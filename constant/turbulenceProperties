@@ -1,0 +1,60 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+
+simulationType  RASModel;
+
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     true;
+
+    k
+    {
+        Cmu           0.09;
+        kappa         0.41;
+        Epsilon       8.0;
+    }
+
+    omega
+    {
+        Cmu           0.09;
+        kappa         0.41;
+        Epsilon       8.0;
+    }
+
+    kOmegaSSTCoeffs
+    {
+        alpha1         0.52;
+        beta1          0.072;
+        betaStar       0.09;
+        gamma1         0.57735;
+        beta2          0.072;
+        alpha2         0.3;
+        beta           0.00385;
+        sigmaOmega     0.5;
+        F4             1.0;
+        F3             0;
+        F2             1.0;
+        Cmu            0.09;
+        Cw1            0.071;
+        Cw2            0.071;
+        Cw3            2.0;
+        Cw4            0.5;
+        Cw5            0.5;
+        Cb1            0.075;
+        Cb2            0.5;
+        Cb4            0.0;
+        Cb5            0.0;
+        sigmar         1.0;
+        sigmak         1.0;
+        Prt            1.0;
+    }
+}
+
+EOF

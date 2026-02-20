@@ -1,0 +1,134 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 12-86e126a7bc4d
+Exec   : snappyHexMesh -parallel
+Date   : Feb 20 2026
+Time   : 10:48:53
+Host   : "DESKTOP-JPAJ0PQ"
+PID    : 20736
+I/O    : uncollated
+Case   : /home/cube/OpenFOAM/cube-12/run/customVain2_OpenCode_Meshed
+nProcs : 8
+Slaves : 
+7
+(
+"DESKTOP-JPAJ0PQ.20737"
+"DESKTOP-JPAJ0PQ.20738"
+"DESKTOP-JPAJ0PQ.20739"
+"DESKTOP-JPAJ0PQ.20740"
+"DESKTOP-JPAJ0PQ.20741"
+"DESKTOP-JPAJ0PQ.20742"
+"DESKTOP-JPAJ0PQ.20743"
+)
+
+Pstream initialised with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 2
+
+Read mesh in = 0.075796 s
+Reading "snappyHexMeshDict"
+
+
+Overall mesh bounding box  : (-1.673894 -0.5876758 -0.1376963) (1.00001 0.7001853 0.1376953)
+Relative tolerance         : 1e-06
+Absolute matching distance : 2.980636e-06
+
+Reading refinement surfaces...
+Read refinement surfaces in = 0.004336 s
+
+Reading refinement regions...
+Read refinement regions in = 3e-05 s
+
+Reading features...
+Read edgeMesh inlet.eMesh
+    points      : 42
+    edges       : 42
+    boundingBox : (-1.671953 -0.08937424 -0.137716) (-1.671953 0.1961926 0.137716)
+
+Refinement level according to distance to "inlet.eMesh" (42 points, 42 edges).
+    level 0 for all cells within 0 metre.
+Read edgeMesh outlet.eMesh
+    points      : 42
+    edges       : 42
+    boundingBox : (1 -0.1579161 -0.137716) (1 0.1177706 0.137716)
+
+Refinement level according to distance to "outlet.eMesh" (42 points, 42 edges).
+    level 0 for all cells within 0 metre.
+Read edgeMesh wall.eMesh
+    points      : 266
+    edges       : 263
+    boundingBox : (-1.671953 -0.7993861 -0.3509974) (1 0.7993861 0.3509974)
+
+Refinement level according to distance to "wall.eMesh" (266 points, 263 edges).
+    level 0 for all cells within 0 metre.
+Read features in = 0.002881 s
+
+
+Determining initial surface intersections
+-----------------------------------------
+
+Edge intersection testing:
+    Number of edges             : 372343
+    Number of edges to retest   : 372343
+    Number of intersected edges : 34939
+Calculated surface intersections in = 0.105779 s
+
+Initial mesh : cells:104526  faces:372343  points:182215
+Cells per refinement level:
+    0	0
+    1	5602
+    2	78908
+    3	20016
+
+Adding patches for surface regions
+----------------------------------
+
+Patch Type                Region                        
+----- ----                ------                        
+inlet:
+
+0     patch               inlet                         
+
+outlet:
+
+1     patch               outlet                        
+
+wall:
+
+2     wall                wall                          
+
+Added patches in = 0.000322 s
+
+Selecting distributor scotch
+Cell selection insidePoints: 1((0.3818174 -0.1299243 0))
+Checking final mesh ...
+Checking faces in error :
+    non-orthogonality > 35  degrees                        : 0
+    faces with face pyramid volume < 1e-15                 : 0
+    faces with face-decomposition tet quality < 1e-15      : 0
+    faces with concavity > 30  degrees                     : 0
+    faces with skewness > 1.5 (internal) or 2   (boundary) : 0
+    faces with interpolation weights (0..1)  < 0.05        : 0
+    faces with volume ratio of neighbour cells < 0.05      : 0
+    faces with face twist < 0.05                           : 0
+    faces on cells with determinant < 0.001                : 0
+Finished meshing without any errors
+Finished meshing in = 0.22047 s.
+End
+
+Finalising parallel run

@@ -1,0 +1,51 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// Exported by SnappyHexMesh GUI add-on for Blender v1.8
+// Source file: \\wsl$\Ubuntu\home\cube\OpenFOAM\cube-12\run\customVain\Vain.blend
+// Export date: 2026-02-18 13:46:13.635620
+
+convertToMeters 1;
+
+vertices
+(
+    ( -1.7 -0.85 -0.4 )
+    ( 1.05 -0.85 -0.4 )
+    ( 1.05 0.85 -0.4 )
+    ( -1.7 0.85 -0.4 )
+    ( -1.7 -0.85 0.4 )
+    ( 1.05 -0.85 0.4 ) 
+    ( 1.05 0.85 0.4 ) 
+    ( -1.7 0.85 0.4 ) 
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (55 34 16) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    world
+    {
+        type patch;
+        faces
+        (
+            (3 7 6 2)
+            (0 4 7 3)
+            (2 6 5 1)
+            (1 5 4 0)
+            (0 3 2 1)
+            (4 5 6 7)
+        );
+    }
+);
